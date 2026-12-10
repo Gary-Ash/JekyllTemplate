@@ -41,9 +41,6 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 	{% capture url_path %}{{site.url}}{{page.url}}{% endcapture %}
-	{% if redirect_url %}
-		<head><meta http-equiv="refresh" content="0; url='{{ redirect_url }}'" /></head>
-	{% endif %}
 	{% include common.html %}
 
 	<body>

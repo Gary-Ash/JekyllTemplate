@@ -13,6 +13,7 @@ A Jekyll site template using the Solarized color theme with light and dark mode 
 - **Favicons** — Full set of favicons for all platforms
 - **Responsive** — Viewport-aware layout
 - **Auto-redirect** — Redirects to About page when no posts exist
+- **Framed videos** — Wrap a `<video>` in `<div class="video-frame">` for a phone-style frame
 
 ## Screenshots
 
@@ -26,18 +27,21 @@ A Jekyll site template using the Solarized color theme with light and dark mode 
 |------|-------------|
 | `_blog/` | Blog post collection |
 | `_products/` | Product page collection |
+| `_product_policies/` | Product policy pages (e.g. privacy), output at their own permalinks |
 | `_drafts/` | Draft posts |
 | `_includes/` | Partials: `common.html`, `header.html`, `footer.html`, `navigationbar.html` |
 | `_layouts/` | Layouts: `default.html`, `blog-post.html` |
 | `assets/css/` | SCSS styles (`main.scss`) and syntax highlighting (`syntax.css`) |
 | `assets/favicons/` | Favicon set for all platforms |
 | `assets/images/` | Site images (logo, author photo) |
+| `assets/videos/` | Site videos, stored in Git LFS |
 | `categories/` | Category index pages (blog, product) |
 | `scripts/` | Client-side JavaScript (`mode-switcher.js`) |
 
 ## Requirements
 
 - Ruby with Bundler
+- Git LFS, for videos in `assets/videos/`
 - Jekyll and plugins (`jekyll-feed`, `jekyll-paginate-v2`)
 
 ## Usage

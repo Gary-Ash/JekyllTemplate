@@ -68,6 +68,9 @@ collections:
   products:
     output: false
 
+  product_policies:
+    output: true
+
 pagination:
   enabled: true
   per_page: 1
