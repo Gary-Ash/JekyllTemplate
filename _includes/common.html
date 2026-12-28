@@ -1,7 +1,13 @@
 <head>
 	<meta charset="utf-8">
 	{% if redirect_url %}<meta http-equiv="refresh" content="0; url='{{ redirect_url }}'" />{% endif %}
-	<title>{{ site.title }}</title>
+	<title>{% if page.title == nil or page.title contains site.title %}{{ page.title | default: site.title | xml_escape }}{% else %}{{ page.title | xml_escape }} | {{ site.title | xml_escape }}{% endif %}</title>
+	{% assign description = page.description | default: page.excerpt | default: site.description %}
+	<meta name="description" content="{{ description | strip_html | normalize_whitespace | truncate: 160 | escape_once }}">
+	<script>
+		var savedTheme = localStorage.getItem('theme');
+		if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+	</script>
 	<link href="https://fonts.googleapis.com/css?family=Inconsolata|PT+Sans+Narrow&display=swap" rel="stylesheet">
 	<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
 	<link rel="icon" type="image/png" sizes="96x96" href="{{ '/assets/favicons/favicon-96x96.png' | relative_url }}">

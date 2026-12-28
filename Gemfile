@@ -13,6 +13,5 @@ gem 'sass-embedded'
 gem 'webrick', '~> 1.7'
 
 group :jekyll_plugins do
-  gem 'jekyll-feed'
   gem 'jekyll-paginate-v2'
 end

@@ -1,0 +1,27 @@
+---
+layout: null
+---
+<?xml version="1.0" encoding="utf-8"?>
+{%- assign posts = site.blog | concat: site.products | sort: 'date' | reverse %}
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+	<title>{{ site.title | xml_escape }}</title>
+	<subtitle>{{ site.description | xml_escape }}</subtitle>
+	<id>{{ '/' | absolute_url }}</id>
+	<link href="{{ '/' | absolute_url }}" rel="alternate" type="text/html" />
+	<link href="{{ '/feed.xml' | absolute_url }}" rel="self" type="application/atom+xml" />
+	<updated>{{ posts.first.date | default: site.time | date_to_xmlschema }}</updated>
+	<author>
+		<name>{{ site.author | xml_escape }}</name>
+	</author>
+	{%- for post in posts limit: 10 %}
+	<entry>
+		<title>{{ post.title | xml_escape }}</title>
+		<id>{{ post.url | absolute_url }}</id>
+		<link href="{{ post.url | absolute_url }}" rel="alternate" type="text/html" />
+		<published>{{ post.date | date_to_xmlschema }}</published>
+		<updated>{{ post.date | date_to_xmlschema }}</updated>
+		<category term="{{ post.category | xml_escape }}" />
+		<content type="html" xml:base="{{ post.url | absolute_url }}">{{ post.content | strip | xml_escape }}</content>
+	</entry>
+	{%- endfor %}
+</feed>

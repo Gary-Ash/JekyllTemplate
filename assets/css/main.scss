@@ -37,7 +37,7 @@ html[data-theme="dark"] {
 }
 
 @media (prefers-color-scheme: dark) {
-  html,
+  :root,
   html[data-theme="dark"] {
     --lightText:       #93a1a1;
     --lightBackground: #073642;

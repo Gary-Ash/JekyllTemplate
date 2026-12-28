@@ -1,6 +1,7 @@
 title: Gee Dbl A
 description: "The best games and apps on mobile devices"
 
+author: Gary Ash
 email: support@geedbla.com
 twitter_username: garyash_
 github_username:  Gary-Ash
@@ -13,11 +14,10 @@ markdown: kramdown
 
 highlighter: rouge
 lsi: false
-incremental: true
+incremental: false
 livereload: true
 
 sort_field: 'date'
-sort_reverse: true
 
 kramdown:
   input: GFM
@@ -34,7 +34,6 @@ sass:
   style: compressed
 
 plugins:
-  - jekyll-feed
   - jekyll-paginate-v2
 
 exclude:
@@ -63,18 +62,22 @@ defaults:
 
 collections:
   blog:
-    output: false
+    output: true
+    permalink: /blog/:title/
 
   products:
-    output: false
+    output: true
+    permalink: /product/:title/
 
   product_policies:
     output: true
+    permalink: /privacy/:title.html
 
 pagination:
   enabled: true
   per_page: 1
   permalink: index-:num.html
-  title: ' - page :num'
+  title: ':title - page :num'
   limit: 0
   sort_field: 'date'
+  sort_reverse: true

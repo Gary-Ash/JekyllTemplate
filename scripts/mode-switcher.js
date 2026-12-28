@@ -9,7 +9,7 @@ var light=`<div class="tooltip"><i class="fa-regular fa-lightbulb"></i>
 `;
 
 var systemInitiatedDark = window.matchMedia("(prefers-color-scheme: dark)");
-var theme = sessionStorage.getItem('theme');
+var theme = localStorage.getItem('theme');
 
 if (systemInitiatedDark.matches) {
 	document.getElementById("theme-toggle").innerHTML = dark;
@@ -21,44 +21,44 @@ function prefersColorTest(systemInitiatedDark) {
   if (systemInitiatedDark.matches) {
   	document.documentElement.setAttribute('data-theme', 'dark');
    	document.getElementById("theme-toggle").innerHTML = dark;
-   	sessionStorage.setItem('theme', '');
+   	localStorage.setItem('theme', '');
   } else {
   	document.documentElement.setAttribute('data-theme', 'light');
     document.getElementById("theme-toggle").innerHTML = light;
-    sessionStorage.setItem('theme', '');
+    localStorage.setItem('theme', '');
   }
 }
 systemInitiatedDark.addListener(prefersColorTest);
 
 
 function modeSwitcher() {
-	theme = sessionStorage.getItem('theme');
+	theme = localStorage.getItem('theme');
 	if (theme === "dark") {
 		document.documentElement.setAttribute('data-theme', 'light');
-		sessionStorage.setItem('theme', 'light');
+		localStorage.setItem('theme', 'light');
 		document.getElementById("theme-toggle").innerHTML = light
 	}	else if (theme === "light") {
 		document.documentElement.setAttribute('data-theme', 'dark');
-		sessionStorage.setItem('theme', 'dark');
+		localStorage.setItem('theme', 'dark');
 		document.getElementById("theme-toggle").innerHTML = dark;
 	} else if (systemInitiatedDark.matches) {
 		document.documentElement.setAttribute('data-theme', 'light');
-		sessionStorage.setItem('theme', 'light');
+		localStorage.setItem('theme', 'light');
 		document.getElementById("theme-toggle").innerHTML = light;
 	} else {
 		document.documentElement.setAttribute('data-theme', 'dark');
-		sessionStorage.setItem('theme', 'dark');
+		localStorage.setItem('theme', 'dark');
 		document.getElementById("theme-toggle").innerHTML = dark;
 	}
 }
 
 if (theme === "dark") {
 	document.documentElement.setAttribute('data-theme', 'dark');
-	sessionStorage.setItem('theme', 'dark');
+	localStorage.setItem('theme', 'dark');
 	document.getElementById("theme-toggle").innerHTML = dark;
 } else if (theme === "light") {
 	document.documentElement.setAttribute('data-theme', 'light');
-	sessionStorage.setItem('theme', 'light');
+	localStorage.setItem('theme', 'light');
 	document.getElementById("theme-toggle").innerHTML = light;
 }
 

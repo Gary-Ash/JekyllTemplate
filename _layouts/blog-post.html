@@ -39,14 +39,19 @@
 {% endif %}
 
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 	{% capture url_path %}{{site.url}}{{page.url}}{% endcapture %}
 	{% include common.html %}
 
 	<body>
 		{% include header.html %}
 		<article id="theArticle">
-			{% for post in paginator.posts %}
+			{% if paginator %}
+				{% assign posts = paginator.posts %}
+			{% else %}
+				{% assign posts = site[page.collection] | where: 'url', page.url %}
+			{% endif %}
+			{% for post in posts %}
 				<div>
 					<div style="color: #d33682;text-align: center;font-size: 150%">
 						<strong>{{ post.title }}</strong>
@@ -70,12 +75,14 @@
 							  {% endif %}
 
 							  {% if paginator.next_page %}
-								<a href="{{ paginator.next_page_path | relative_url }}">Next: {{ paginator.posts[paginator.next_page] }} &raquo;</a>
+								{% assign sorted_posts = site[page.pagination.collection] | sort: 'date' | reverse %}
+								<a href="{{ paginator.next_page_path | relative_url }}">Next: {{ sorted_posts[paginator.page].title }} &raquo;</a>
 							  {% else %}
 								<span>  Next &raquo;</span>
 							  {% endif %}
 							</div>
-					{% endif %}
+					</div>
+				{% endif %}
 			{% endfor %}
 		</article>
 		{% include footer.html %}

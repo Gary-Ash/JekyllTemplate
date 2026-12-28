@@ -1,0 +1,19 @@
+---
+permalink: /search.html
+layout: default
+title: Search
+description: "Search the Gee Dbl A website."
+---
+<div style="text-align: center;font-size: 80%;padding-top: 0.5em;">
+	<form name="searchForm" class="search" method="get" action="https://duckduckgo.com" onsubmit="duckFix(this)">
+	<input type="hidden" name="kam" value="osm">
+	<input type="hidden" name="q">
+	<input type="text" id="search-terms" placeholder="duck search" aria-label="Search this site" required>
+	<input type="submit" value="🔎">
+	</form>
+</div>
+<script>
+	function duckFix(form) {
+		form.elements["q"].value = "site:{{ site.url | remove: 'https://www.' }} " + form.elements["search-terms"].value;
+	}
+</script>
