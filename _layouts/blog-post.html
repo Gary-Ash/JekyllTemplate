@@ -54,7 +54,7 @@
 			{% for post in posts %}
 				<div>
 					<div style="color: #d33682;text-align: center;font-size: 150%">
-						<strong>{{ post.title }}</strong>
+						<strong>{% if paginator %}<a href="{{ post.url | relative_url }}" style="color: inherit">{{ post.title }}</a>{% else %}{{ post.title }}{% endif %}</strong>
 						<div style="line-height: 0.5;text-align: center;color: #657b83;font-size: 70%">
 							{{ post.date | date: '%B %d, %Y' }}
 						</div>
