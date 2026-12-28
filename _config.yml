@@ -63,11 +63,11 @@ defaults:
 collections:
   blog:
     output: true
-    permalink: /blog/:title/
+    permalink: /blog/:title.html
 
   products:
     output: true
-    permalink: /product/:title/
+    permalink: /product/:title.html
 
   product_policies:
     output: true
